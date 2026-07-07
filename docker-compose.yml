@@ -1,0 +1,57 @@
+services:
+  router:
+    build: .
+    container_name: ipt-router
+    hostname: router
+    environment:
+      ROLE: router
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_left:
+        ipv4_address: 10.10.0.254
+      lab_right:
+        ipv4_address: 10.20.0.254
+
+  client:
+    build: .
+    container_name: ipt-client
+    hostname: client
+    environment:
+      ROLE: client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_left:
+        ipv4_address: 10.10.0.10
+    depends_on:
+      - router
+
+  server:
+    build: .
+    container_name: ipt-server
+    hostname: server
+    environment:
+      ROLE: server
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_right:
+        ipv4_address: 10.20.0.10
+    depends_on:
+      - router
+
+networks:
+  lab_left:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+  lab_right:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.0.0/24
