@@ -10,6 +10,13 @@ client 10.10.0.10  ->  router 10.10.0.254 / 10.20.0.254  ->  server 10.20.0.10:8
 
 The `router` container has `NET_ADMIN` and IPv4 forwarding enabled. Practice most rules there.
 
+The lab also uses deterministic MAC addresses so `iptables -m mac --mac-source` exercises are reproducible:
+
+| Container | IP | MAC |
+| --- | --- | --- |
+| `ipt-client` | `10.10.0.10` | `02:42:0a:0a:00:0a` |
+| `ipt-server` | `10.20.0.10` | `02:42:0a:14:00:0a` |
+
 ## Requirements
 
 - Docker
@@ -39,6 +46,18 @@ docker exec ipt-client curl http://10.20.0.10:8000
 docker exec ipt-router iptables -nvL --line-numbers
 docker exec ipt-router iptables -t nat -nvL --line-numbers
 ```
+
+## MAC Source Matching
+
+`iptables` can match the source MAC address of packets arriving from the same L2 segment. In this lab, the client has a fixed MAC address, so this rule allows only traffic from `ipt-client` entering the router on `eth0`:
+
+```bash
+iptables -P FORWARD DROP
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i eth0 -m mac --mac-source 02:42:0a:0a:00:0a -s 10.10.0.10 -d 10.20.0.10 -p tcp --dport 8000 -j ACCEPT
+```
+
+MAC matching is only meaningful before a packet crosses a router. After routing, the L2 source MAC changes to the previous hop's interface MAC, not the original sender's MAC.
 
 ## Reset Rules
 
