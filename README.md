@@ -12,10 +12,12 @@ The `router` container has `NET_ADMIN` and IPv4 forwarding enabled. Practice mos
 
 The lab also uses deterministic MAC addresses so `iptables -m mac --mac-source` exercises are reproducible:
 
-| Container | IP | MAC |
+| Container / Interface | IP | MAC |
 | --- | --- | --- |
-| `ipt-client` | `10.10.0.10` | `02:42:0a:0a:00:0a` |
-| `ipt-server` | `10.20.0.10` | `02:42:0a:14:00:0a` |
+| `ipt-client` / `eth0` | `10.10.0.10` | `02:42:0a:0a:00:0a` |
+| `ipt-router` / `eth0` (`lab_left`) | `10.10.0.254` | `02:42:0a:0a:00:fe` |
+| `ipt-router` / `eth1` (`lab_right`) | `10.20.0.254` | `02:42:0a:14:00:fe` |
+| `ipt-server` / `eth0` | `10.20.0.10` | `02:42:0a:14:00:0a` |
 
 ## Requirements
 

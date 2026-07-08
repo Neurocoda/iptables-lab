@@ -43,6 +43,8 @@ docker exec ipt-router iptables -nvL >/dev/null
 docker exec ipt-router iptables -t nat -nvL >/dev/null
 docker exec ipt-router vim --version | head -1 | grep -q 'VIM - Vi IMproved'
 docker exec ipt-client ip link show eth0 | grep -qi '02:42:0a:0a:00:0a'
+docker exec ipt-router ip link show eth0 | grep -qi '02:42:0a:0a:00:fe'
+docker exec ipt-router ip link show eth1 | grep -qi '02:42:0a:14:00:fe'
 docker exec ipt-server ip link show eth0 | grep -qi '02:42:0a:14:00:0a'
 
 # Verify the lab can enforce a basic FORWARD rule inside the router namespace.

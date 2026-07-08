@@ -11,14 +11,15 @@ services:
     networks:
       lab_left:
         ipv4_address: 10.10.0.254
+        mac_address: 02:42:0a:0a:00:fe
       lab_right:
         ipv4_address: 10.20.0.254
+        mac_address: 02:42:0a:14:00:fe
 
   client:
     build: .
     container_name: ipt-client
     hostname: client
-    mac_address: 02:42:0a:0a:00:0a
     environment:
       ROLE: client
     cap_add:
@@ -27,6 +28,7 @@ services:
     networks:
       lab_left:
         ipv4_address: 10.10.0.10
+        mac_address: 02:42:0a:0a:00:0a
     depends_on:
       - router
 
@@ -34,7 +36,6 @@ services:
     build: .
     container_name: ipt-server
     hostname: server
-    mac_address: 02:42:0a:14:00:0a
     environment:
       ROLE: server
     cap_add:
@@ -43,6 +44,7 @@ services:
     networks:
       lab_right:
         ipv4_address: 10.20.0.10
+        mac_address: 02:42:0a:14:00:0a
     depends_on:
       - router
 
